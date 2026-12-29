@@ -1,4 +1,3 @@
-/* === Вращение паутин === */
 @keyframes spin-cw {
   from {
     transform: rotate(0deg);
@@ -17,22 +16,36 @@
   }
 }
 
-/* Левая верхняя — против часовой */
 .s1-web-tl {
-  animation: spin-ccw 24s linear infinite;
+  animation: spin-ccw 15s linear infinite;
 }
 
-/* Левая нижняя — по часовой */
 .s1-web-bl {
-  animation: spin-cw 20s linear infinite;
+  animation: spin-cw 7.5s linear infinite;
 }
 
-/* Правая нижняя — против часовой */
 .s1-web-br {
-  animation: spin-ccw 22s linear infinite;
+  animation: spin-ccw 10.5s linear infinite;
 }
 
-/* === Смена 3 кадров по кругу (для кривой и обводки Depot37) === */
+.s1-web-tl:hover,
+.s1-web-bl:hover,
+.s1-web-br:hover,
+.s3-sign:hover,
+.s5-item:hover,
+.s6-bus:hover,
+.s8-bus:hover {
+  animation-play-state: paused;
+}
+
+.s2-web-cw {
+  animation: spin-cw 32s linear infinite;
+}
+
+.s2-web-ccw {
+  animation: spin-ccw 14s linear infinite;
+}
+
 @keyframes frame-3-1 {
   0%, 33.32% { opacity: 1; }
   33.33%, 100% { opacity: 0; }
@@ -49,7 +62,6 @@
   66.66%, 100% { opacity: 1; }
 }
 
-/* Кривая сверху справа: раз в ~1 сек (полный цикл 3s) */
 .s1-wave .frame-3-1 {
   animation: frame-3-1 3s step-end infinite;
 }
@@ -60,7 +72,6 @@
   animation: frame-3-3 3s step-end infinite;
 }
 
-/* Обводка Depot37: раз в ~2 сек (полный цикл 6s) */
 .s1-logo .frame-3-1 {
   animation: frame-3-1 6s step-end infinite;
 }
@@ -71,7 +82,6 @@
   animation: frame-3-3 6s step-end infinite;
 }
 
-/* === Смена 11 → 12 → 13 → 12 → 11 (нижняя центральная паутина) === */
 @keyframes frame-pp-1 {
   0%, 24.99% { opacity: 1; }
   25%, 100% { opacity: 0; }
@@ -90,13 +100,467 @@
   75%, 100% { opacity: 0; }
 }
 
-/* ~2 сек на шаг (полный цикл туда-обратно 8s) */
 .s1-web-bm .frame-pp-1 {
-  animation: frame-pp-1 8s step-end infinite;
+  animation: frame-pp-1 4s step-end infinite;
 }
 .s1-web-bm .frame-pp-2 {
-  animation: frame-pp-2 8s step-end infinite;
+  animation: frame-pp-2 4s step-end infinite;
 }
 .s1-web-bm .frame-pp-3 {
-  animation: frame-pp-3 8s step-end infinite;
+  animation: frame-pp-3 4s step-end infinite;
+}
+
+@keyframes sign-move {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(-20%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.s3-sign-1 {
+  animation: sign-move 3s linear infinite 0s;
+}
+
+.s3-sign-2 {
+  animation: sign-move 3s linear infinite -0.5s;
+}
+
+.s3-sign-3 {
+  animation: sign-move 3s linear infinite -1s;
+}
+
+.s3-sign-4 {
+  animation: sign-move 3s linear infinite -1.5s;
+}
+
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.line-wave-track {
+  animation: marquee-rtl 16s linear infinite;
+}
+
+.line-buses-track {
+  animation: marquee-ltr 8s linear infinite;
+}
+
+.s4-web {
+  animation: spin-ccw 24s linear infinite;
+}
+
+.s4-bus-orbit {
+  animation: spin-cw 10s linear infinite;
+}
+
+@keyframes curve-diag-down {
+  from {
+    transform: translate(0%, 0%);
+  }
+  to {
+    transform: translate(-6%, 6%);
+  }
+}
+
+@keyframes curve-diag-up {
+  from {
+    transform: translate(0%, 0%);
+  }
+  to {
+    transform: translate(6%, -6%);
+  }
+}
+
+.s4-curve-18 {
+  animation: curve-diag-down 4s ease-in-out infinite alternate;
+}
+
+.s4-curve-19 {
+  animation: curve-diag-up 4s ease-in-out infinite alternate;
+}
+
+@keyframes cutlery-fall-1 {
+  from {
+    transform: translate(0%, -130%) rotate(-32deg);
+  }
+  to {
+    transform: translate(20%, 620%) rotate(45deg);
+  }
+}
+
+@keyframes cutlery-fall-2 {
+  from {
+    transform: translate(0%, -130%) rotate(-40deg);
+  }
+  to {
+    transform: translate(-25%, 560%) rotate(-120deg);
+  }
+}
+
+@keyframes cutlery-fall-3 {
+  from {
+    transform: translate(0%, -130%) rotate(48deg);
+  }
+  to {
+    transform: translate(15%, 640%) rotate(130deg);
+  }
+}
+
+@keyframes cutlery-fall-4 {
+  from {
+    transform: translate(0%, -130%) rotate(28deg);
+  }
+  to {
+    transform: translate(-18%, 620%) rotate(-55deg);
+  }
+}
+
+@keyframes cutlery-fall-5 {
+  from {
+    transform: translate(0%, -130%) rotate(14deg);
+  }
+  to {
+    transform: translate(12%, 520%) rotate(95deg);
+  }
+}
+
+@keyframes cutlery-fall-6 {
+  from {
+    transform: translate(0%, -130%) rotate(-26deg);
+  }
+  to {
+    transform: translate(22%, 620%) rotate(58deg);
+  }
+}
+
+@keyframes cutlery-fall-7 {
+  from {
+    transform: translate(0%, -130%) rotate(65deg);
+  }
+  to {
+    transform: translate(-14%, 580%) rotate(-30deg);
+  }
+}
+
+@keyframes cutlery-fall-8 {
+  from {
+    transform: translate(0%, -130%) rotate(-110deg);
+  }
+  to {
+    transform: translate(-22%, 640%) rotate(-15deg);
+  }
+}
+
+.s5-item-1 {
+  left: 12%;
+  width: 5.5%;
+  animation: cutlery-fall-1 6.4s linear infinite -1.2s;
+}
+
+.s5-item-2 {
+  left: 34%;
+  width: 6.2%;
+  animation: cutlery-fall-2 7.8s linear infinite -4.1s;
+}
+
+.s5-item-3 {
+  left: 72%;
+  width: 6.8%;
+  animation: cutlery-fall-3 5.9s linear infinite -2.5s;
+}
+
+.s5-item-4 {
+  left: 55%;
+  width: 4.6%;
+  animation: cutlery-fall-4 7.1s linear infinite -5.3s;
+}
+
+.s5-item-5 {
+  left: 82%;
+  width: 7.4%;
+  animation: cutlery-fall-5 8.5s linear infinite -0.8s;
+}
+
+.s5-item-6 {
+  left: 20%;
+  width: 5.2%;
+  animation: cutlery-fall-6 6.8s linear infinite -3.7s;
+}
+
+.s5-item-7 {
+  left: 46%;
+  width: 4.8%;
+  animation: cutlery-fall-7 7.4s linear infinite -6.1s;
+}
+
+.s5-item-8 {
+  left: 65%;
+  width: 6%;
+  animation: cutlery-fall-8 6.2s linear infinite -1.9s;
+}
+
+@keyframes s6-bus-drive {
+  from {
+    transform: translate(0%, 0%) rotate(-1.5deg);
+  }
+  to {
+    transform: translate(415%, -34%) rotate(-1.5deg);
+  }
+}
+
+@keyframes s6-bus-drive-tablet {
+  from {
+    transform: translate(0%, 0%) rotate(11.5deg);
+  }
+  to {
+    transform: translate(39vw, 8.6vw) rotate(11.5deg);
+  }
+}
+
+@keyframes s6-bus-drive-mobile {
+  from {
+    transform: translate(0%, 0%) rotate(90deg);
+  }
+  to {
+    transform: translate(0%, 340%) rotate(90deg);
+  }
+}
+
+.s6-bus {
+  animation: s6-bus-drive 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes s7-fly-x {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(430%);
+  }
+}
+
+@keyframes s7-flap {
+  0% {
+    transform: translateY(18%) rotate(18deg);
+  }
+  18% {
+    transform: translateY(-28%) rotate(-12deg);
+    animation-timing-function: ease-out;
+  }
+  55% {
+    transform: translateY(-8%) rotate(4deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(18%) rotate(18deg);
+  }
+}
+
+.s7-bus-wrap-1 {
+  animation: s7-fly-x 9s linear infinite -1.5s;
+}
+
+.s7-bus-wrap-2 {
+  animation: s7-fly-x 9s linear infinite -3s;
+}
+
+.s7-bus-wrap-3 {
+  animation: s7-fly-x 9s linear infinite -4.5s;
+}
+
+.s7-bus-wrap-4 {
+  animation: s7-fly-x 9s linear infinite -6s;
+}
+
+.s7-bus-wrap-5 {
+  animation: s7-fly-x 9s linear infinite -7.5s;
+}
+
+.s7-bus-wrap-6 {
+  animation: s7-fly-x 9s linear infinite 0s;
+}
+
+.s7-bus-1 {
+  animation: s7-flap 1.25s linear infinite 0s;
+}
+
+.s7-bus-2 {
+  animation: s7-flap 1.4s linear infinite -0.45s;
+}
+
+.s7-bus-3 {
+  animation: s7-flap 1.15s linear infinite -0.8s;
+}
+
+.s7-bus-4 {
+  animation: s7-flap 1.35s linear infinite -0.2s;
+}
+
+.s7-bus-5 {
+  animation: s7-flap 1.2s linear infinite -0.65s;
+}
+
+.s7-bus-6 {
+  animation: s7-flap 1.3s linear infinite -0.95s;
+}
+
+@keyframes s8-drive-1 {
+  from {
+    transform: rotate(39deg) translateX(0%);
+  }
+  to {
+    transform: rotate(39deg) translateX(-160%);
+  }
+}
+
+@keyframes s8-drive-2 {
+  from {
+    transform: rotate(3.5deg) translateX(0%);
+  }
+  to {
+    transform: rotate(3.5deg) translateX(-320%);
+  }
+}
+
+@keyframes s8-drive-3 {
+  from {
+    transform: rotate(-31deg) translateX(0%);
+  }
+  to {
+    transform: rotate(-31deg) translateX(-150%);
+  }
+}
+
+@keyframes s8-drive-4 {
+  from {
+    transform: rotate(-15deg) translateX(0%) scaleX(-1);
+  }
+  to {
+    transform: rotate(-15deg) translateX(370%) scaleX(-1);
+  }
+}
+
+@keyframes s8-drive-5 {
+  from {
+    transform: rotate(27deg) translateX(0%);
+  }
+  to {
+    transform: rotate(27deg) translateX(175%);
+  }
+}
+
+@keyframes s8-drive-1-tablet {
+  from {
+    transform: rotate(39deg) translateX(0%);
+  }
+  to {
+    transform: rotate(39deg) translateX(-160%);
+  }
+}
+
+@keyframes s8-drive-2-tablet {
+  from {
+    transform: rotate(3.5deg) translateX(0%);
+  }
+  to {
+    transform: rotate(3.5deg) translateX(-220%);
+  }
+}
+
+@keyframes s8-drive-3-tablet {
+  from {
+    transform: rotate(-33deg) translateX(0%);
+  }
+  to {
+    transform: rotate(-33deg) translateX(-150%);
+  }
+}
+
+@keyframes s8-drive-4-tablet {
+  from {
+    transform: rotate(-15deg) translateX(0%) scaleX(-1);
+  }
+  to {
+    transform: rotate(-15deg) translateX(240%) scaleX(-1);
+  }
+}
+
+@keyframes s8-drive-5-tablet {
+  from {
+    transform: rotate(27deg) translateX(0%);
+  }
+  to {
+    transform: rotate(27deg) translateX(165%);
+  }
+}
+
+.s8-bus-1 {
+  animation: s8-drive-1 3.2s ease-in-out infinite alternate;
+}
+
+.s8-bus-2 {
+  animation: s8-drive-2 3.8s ease-in-out infinite alternate;
+}
+
+.s8-bus-3 {
+  animation: s8-drive-3 3.4s ease-in-out infinite alternate;
+}
+
+.s8-bus-4 {
+  animation: s8-drive-4 4s ease-in-out infinite alternate;
+}
+
+.s8-bus-5 {
+  animation: s8-drive-5 3.6s ease-in-out infinite alternate;
+}
+
+@media (max-width: 1024px) {
+  .s6-bus {
+    animation: s6-bus-drive-tablet 3.5s ease-in-out infinite alternate;
+  }
+
+  .s8-bus-1 {
+    animation: s8-drive-1-tablet 3.2s ease-in-out infinite alternate;
+  }
+
+  .s8-bus-2 {
+    animation: s8-drive-2-tablet 3.8s ease-in-out infinite alternate;
+  }
+
+  .s8-bus-3 {
+    animation: s8-drive-3-tablet 3.4s ease-in-out infinite alternate;
+  }
+
+  .s8-bus-4 {
+    animation: s8-drive-4-tablet 4s ease-in-out infinite alternate;
+  }
+
+  .s8-bus-5 {
+    animation: s8-drive-5-tablet 3.6s ease-in-out infinite alternate;
+  }
+}
+
+@media (max-width: 600px) {
+  .s6-bus {
+    animation: s6-bus-drive-mobile 3.5s ease-in-out infinite alternate;
+  }
 }
