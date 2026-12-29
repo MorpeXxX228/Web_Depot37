@@ -1,0 +1,124 @@
+:root {
+  --blue: #0038ff;
+  --white: #ffffff;
+  --black: #000000;
+}
+
+html,
+body {
+  width: 100%;
+  background-color: var(--white);
+  font-family: "Fantasque Sans Mono", monospace;
+  overflow-x: hidden;
+}
+
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Контейнер первого экрана */
+.screen1 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1011 / 446; /* под пропорции screen1 */
+  background-color: var(--blue);
+  overflow: hidden;
+}
+
+.s1-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.s1-item {
+  position: absolute;
+  z-index: 1;
+}
+
+/* Левая верхняя паутина (Vector 2) */
+.s1-web-tl {
+  top: -8%;
+  left: -1%;
+  width: 34%;
+  height: auto;
+  transform-origin: 30% 42%;
+}
+
+/* Левая нижняя паутина (Vector 3) */
+.s1-web-bl {
+  bottom: -6%;
+  left: 0%;
+  width: 30%;
+  height: auto;
+  transform-origin: 48% 55%;
+}
+
+/* Правая нижняя паутина (Vector 7) */
+.s1-web-br {
+  bottom: -8%;
+  right: -1%;
+  width: 28%;
+  height: auto;
+  transform-origin: 54% 66%;
+}
+
+/* Кривая справа сверху (Vector 8, 9, 10) */
+.s1-wave {
+  top: 0;
+  right: 0;
+  width: 53%;
+  height: 26%;
+}
+
+/* Логотип Depot37 и обводка (Vector 4, 5, 6) */
+.s1-logo {
+  top: 36%;
+  left: 30%;
+  width: 40%;
+  height: 26%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.s1-title {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+  font-family: "Fantasque Sans Mono", monospace;
+  font-weight: 400;
+  font-size: clamp(24px, 5.2vw, 76px);
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+  text-indent: 0.14em; /* выравнивание letter-spacing по центру */
+}
+
+/* Паутина посередине снизу (Vector 11, 12, 13) */
+.s1-web-bm {
+  bottom: -2%;
+  left: 33%;
+  width: 31%;
+  height: 36%;
+}
+
+/* Общие правила для наложенных кадров */
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.s1-border {
+  object-fit: fill;
+}
