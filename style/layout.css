@@ -1,3 +1,14 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
 :root {
   --blue: #0038ff;
   --white: #ffffff;
@@ -22,7 +33,7 @@ body {
 .screen1 {
   position: relative;
   width: 100%;
-  aspect-ratio: 1011 / 446; /* под пропорции screen1 */
+  aspect-ratio: 1011 / 446;
   background-color: var(--blue);
   overflow: hidden;
 }
@@ -41,42 +52,64 @@ body {
   z-index: 1;
 }
 
-/* Левая верхняя паутина (Vector 2) */
+/* === Необрезанные вращающиеся паутины === */
+
+/* Левая верхняя (Vector 2_2.svg) */
 .s1-web-tl {
-  top: -8%;
-  left: -1%;
+  top: -18%;
+  left: -5%;
+  width: 38%;
+  height: auto;
+  transform-origin: 47% 55%;
+}
+
+/* Левая нижняя (Vector 3_2.svg) */
+.s1-web-bl {
+  bottom: -14%;
+  left: -2%;
   width: 34%;
   height: auto;
-  transform-origin: 30% 42%;
+  transform-origin: 53% 47%;
 }
 
-/* Левая нижняя паутина (Vector 3) */
-.s1-web-bl {
-  bottom: -6%;
-  left: 0%;
-  width: 30%;
-  height: auto;
-  transform-origin: 48% 55%;
-}
-
-/* Правая нижняя паутина (Vector 7) */
+/* Правая нижняя (Vector 7_2.svg) */
 .s1-web-br {
-  bottom: -8%;
-  right: -1%;
-  width: 28%;
+  bottom: -14%;
+  right: -3%;
+  width: 32%;
   height: auto;
-  transform-origin: 54% 66%;
+  transform-origin: 47% 55%;
 }
 
-/* Кривая справа сверху (Vector 8, 9, 10) */
+/* === Кривая сверху справа (уводим концы за края экрана) === */
 .s1-wave {
-  top: 0;
-  right: 0;
-  width: 53%;
-  height: 26%;
+  top: -3%;
+  right: -2%;
+  width: 60%;
+  height: 30%;
 }
 
-/* Логотип Depot37 и обводка (Vector 4, 5, 6) */
+.s1-wave .frame {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top right;
+}
+
+/* Индивидуальная подгонка кривых, чтобы не было видно концов */
+.s1-wave .frame-3-1 {
+  transform: scale(1.06) translate(2%, -4%);
+}
+
+.s1-wave .frame-3-2 {
+  transform: scale(1.08) translate(1%, -4%);
+}
+
+.s1-wave .frame-3-3 {
+  transform: scale(1.08) translate(1%, -4%);
+}
+
+/* === Логотип Depot37 и обводка (Vector 4, 5, 6) === */
 .s1-logo {
   top: 36%;
   left: 30%;
@@ -98,15 +131,42 @@ body {
   letter-spacing: 0.14em;
   line-height: 1;
   white-space: nowrap;
-  text-indent: 0.14em; /* выравнивание letter-spacing по центру */
+  text-indent: 0.14em;
 }
 
-/* Паутина посередине снизу (Vector 11, 12, 13) */
+/* === Нижняя центральная паутина: разный размер и позиция для каждого кадра === */
 .s1-web-bm {
-  bottom: -2%;
-  left: 33%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.s1-web-bm .frame {
+  inset: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Vector 11 — самый крупный, ближе к центру */
+.s1-web-bm .frame-pp-1 {
   width: 31%;
-  height: 36%;
+  left: 33%;
+  bottom: -2%;
+}
+
+/* Vector 12 — средний, слегка левее и ниже */
+.s1-web-bm .frame-pp-2 {
+  width: 23%;
+  left: 32%;
+  bottom: -3%;
+}
+
+/* Vector 13 — самый маленький, ниже и слегка правее */
+.s1-web-bm .frame-pp-3 {
+  width: 16%;
+  left: 46%;
+  bottom: -3%;
 }
 
 /* Общие правила для наложенных кадров */
