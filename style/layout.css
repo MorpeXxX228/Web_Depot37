@@ -914,7 +914,7 @@ body {
   }
 
   .s6-bus {
-    top: 71.5%;
+    top: 72%;
     left: 26%;
     width: 11%;
   }
@@ -940,38 +940,93 @@ body {
   }
 
   .s8-bus-1 {
-    left: 36.5%;
-    top: 34%;
+    left: 38%;
+    top: 35%;
   }
 
   .s8-bus-2 {
-    left: 28%;
-    top: 46%;
+    left: 29%;
+    top: 42%;
   }
 
   .s8-bus-3 {
     left: 29%;
-    top: 67%;
+    top: 58%;
   }
 
   .s8-bus-4 {
-    left: 53.5%;
-    top: 38.5%;
+    left: 53%;
+    top: 38%;
   }
 
   .s8-bus-5 {
-    left: 55.5%;
-    top: 62%;
+    left: 57%;
+    top: 56%;
   }
 }
 
 @media (max-width: 600px) {
+  .s1-bg,
+  .s2-bg,
+  .s3-bg,
+  .line-bg,
+  .s4-bg,
+  .s5-bg,
+  .s6-bg,
+  .s7-bg,
+  .s8-bg {
+    object-fit: fill;
+  }
+
   .screen1 {
-    aspect-ratio: 393 / 440;
+    aspect-ratio: 393 / 400;
+  }
+
+  .s1-web-tl {
+    top: -16%;
+    left: -18%;
+    width: 58%;
+  }
+
+  .s1-web-bl {
+    bottom: -12%;
+    left: -14%;
+    width: 52%;
+  }
+
+  .s1-web-br {
+    bottom: -12%;
+    right: -18%;
+    width: 48%;
+  }
+
+  .s1-wave {
+    top: -2%;
+    right: -2%;
+    width: 72%;
+    height: 22%;
+  }
+
+  .s1-web-bm .frame-pp-1 {
+    width: 52%;
+    left: 24%;
+    bottom: -2%;
+  }
+
+  .s1-web-bm .frame-pp-2 {
+    width: 40%;
+    left: 22%;
+    bottom: -3%;
+  }
+
+  .s1-web-bm .frame-pp-3 {
+    width: 28%;
+    left: 40%;
+    bottom: -3%;
   }
 
   .s1-title {
-    font-size: clamp(20px, 7.2vw, 36px);
+    font-size: clamp(22px, 7.6vw, 34px);
     letter-spacing: 0.16em;
     text-indent: 0.16em;
   }
@@ -979,8 +1034,8 @@ body {
   .s1-logo {
     width: 62%;
     left: 19%;
-    top: 38%;
-    height: 24%;
+    top: 39%;
+    height: 22%;
   }
 
   .screen2 {
@@ -988,10 +1043,10 @@ body {
   }
 
   .s2-title {
-    font-size: clamp(24px, 10vw, 48px);
-    line-height: 1;
-    padding-top: 2%;
-    padding-left: 2%;
+    font-size: clamp(36px, 14vw, 62px);
+    line-height: 0.94;
+    padding-top: 1%;
+    padding-left: 1%;
     max-width: 100%;
     white-space: nowrap;
   }
@@ -1003,20 +1058,21 @@ body {
   }
 
   .screen3 {
-    aspect-ratio: 393 / 360;
+    aspect-ratio: 393 / 320;
   }
 
   .s3-sign {
-    width: 34%;
-    bottom: -48%;
+    width: 36%;
   }
 
   .s3-sign-1 {
-    left: 8%;
+    left: 7%;
+    bottom: -84%;
   }
 
   .s3-sign-2 {
-    left: 58%;
+    left: 55%;
+    bottom: -84%;
   }
 
   .s3-sign-3,
@@ -1025,60 +1081,89 @@ body {
   }
 
   .line-section {
-    aspect-ratio: 393 / 92;
+    aspect-ratio: 393 / 82;
+  }
+
+  .line-wave-track {
+    height: 135%;
+    top: -17.5%;
   }
 
   .line-bus {
-    height: 76%;
+    height: 82%;
+  }
+
+  .line-buses-group .line-bus:nth-child(n + 3) {
+    display: none;
   }
 
   .row-4-5 {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
   }
 
   .screen4 {
-    aspect-ratio: 393 / 520;
+    grid-column: 1;
+    aspect-ratio: 393 / 700;
   }
 
   .s4-title {
-    padding-top: 5%;
-    padding-left: 3%;
+    padding-top: 4.5%;
+    padding-left: 4%;
   }
 
-  .s4-word-small {
-    font-size: clamp(14px, 4.4vw, 22px);
-  }
-
-  .s4-word-big {
-    font-size: clamp(26px, 9.8vw, 48px);
+  .s4-line-1 {
+    gap: 0.16em;
   }
 
   .s4-line-2 {
-    padding-left: 24%;
+    padding-left: 27%;
+    gap: 0.12em;
+    margin-top: -0.5%;
+  }
+
+  .s4-word-small {
+    font-size: clamp(18px, 5.2vw, 28px);
+  }
+
+  .s4-word-big {
+    font-size: clamp(34px, 11.8vw, 62px);
+    line-height: 0.86;
   }
 
   .s4-globe {
-    top: 52%;
+    top: 55%;
     left: 48%;
-    width: 82%;
+    width: 78%;
+  }
+
+  .s4-bus {
+    top: -13.5%;
+    width: 31%;
   }
 
   .s4-curve-18 {
-    width: 72%;
+    width: 58%;
+    bottom: -14%;
+    right: -12%;
   }
 
   .s4-curve-19 {
-    width: 44%;
+    width: 34%;
+    bottom: -14%;
+    right: -10%;
   }
 
   .screen5 {
-    aspect-ratio: 393 / 640;
+    grid-column: 1;
+    height: auto;
+    aspect-ratio: 393 / 740;
   }
 
   .s5-banner {
-    top: 6.5%;
+    top: 6%;
     left: 9.5%;
-    width: 78%;
+    width: 81%;
     padding: 3.5% 4%;
   }
 
@@ -1087,12 +1172,12 @@ body {
   }
 
   .screen6 {
-    aspect-ratio: 393 / 820;
+    aspect-ratio: 393 / 1120;
   }
 
   .s6-title {
     top: 3%;
-    left: 8%;
+    left: 7%;
     font-size: clamp(22px, 8.6vw, 40px);
     line-height: 1.08;
     max-width: 88%;
@@ -1112,20 +1197,20 @@ body {
 
   .s6-bus {
     top: 42%;
-    left: 4%;
+    left: 5.5%;
     width: 16%;
   }
 
   .screen7 {
-    aspect-ratio: 393 / 260;
+    aspect-ratio: 393 / 210;
   }
 
   .s7-bus-wrap {
-    width: 38%;
+    width: 42%;
   }
 
   .screen8 {
-    aspect-ratio: 393 / 420;
+    aspect-ratio: 393 / 500;
   }
 
   .s8-bus {
@@ -1133,27 +1218,27 @@ body {
   }
 
   .s8-bus-1 {
-    left: 34%;
-    top: 28%;
+    left: 32%;
+    top: 31%;
   }
 
   .s8-bus-2 {
-    left: 22%;
-    top: 41%;
+    left: 26%;
+    top: 38%;
   }
 
   .s8-bus-3 {
-    left: 24%;
-    top: 66%;
+    left: 26%;
+    top: 48%;
   }
 
   .s8-bus-4 {
-    left: 54%;
-    top: 34%;
+    left: 55%;
+    top: 37%;
   }
 
   .s8-bus-5 {
-    left: 60%;
-    top: 58%;
+    left: 56%;
+    top: 44%;
   }
 }
